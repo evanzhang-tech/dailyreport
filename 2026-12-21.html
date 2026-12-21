@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>医药AI情报日报</title>
+<style>
+:root{--bg:#f6f8fb;--panel:#fff;--ink:#101828;--muted:#667085;--line:#eaecf0;--blue:#175cd3;--blue-soft:#eff4ff;--teal:#0e9384;--violet:#6941c6}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}.container{width:min(1600px,100%);min-height:100vh;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);background:#fff}header{grid-column:1;grid-row:1 / span 20;position:sticky;top:0;height:100vh;padding:28px 20px;border-right:1px solid var(--line);background:#fff;z-index:5}header:before{content:"PHARMA AI";display:block;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.18em;margin-bottom:34px}header h1{font-size:21px;line-height:1.2;letter-spacing:-.045em;margin:0;font-weight:760}.title-row{display:flex;align-items:center;gap:9px}.home-link{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #d0d5dd;border-radius:50%;color:#667085;background:#fff;text-decoration:none;line-height:1;transition:all .18s ease}.home-link svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.home-link:hover,.home-link:focus-visible{border-color:#98a2b3;color:var(--blue);background:#f8fafc;box-shadow:0 2px 6px rgba(16,24,40,.08);outline:none}header .date{font-size:12px;color:var(--muted);margin-top:10px}.side-nav{margin-top:38px;display:flex;flex-direction:column;gap:6px}.side-nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:9px 10px;border-radius:8px;color:#475467;font-size:12px;font-weight:600;text-decoration:none}.side-nav a:hover,.side-nav a:focus-visible{background:#f2f4f7;color:var(--ink);outline:none}.side-nav i{width:7px;height:7px;border-radius:50%;background:var(--nav-color,#98a2b3)}.header-note{position:absolute;left:20px;right:20px;bottom:28px;padding-top:17px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.65}.header-note strong{display:block;color:var(--ink);font-size:12px;margin-bottom:4px}.container:after{content:none;display:none}section.line{grid-column:2;margin:0 58px 22px;padding:0 24px 24px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;position:relative;z-index:1}section.line:first-of-type{margin-top:44px}.line-header{min-height:86px;display:flex;align-items:center;gap:14px;margin:0;padding:0;border-bottom:1px solid var(--line)}.line-header .dot{width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 5px color-mix(in srgb,currentColor 10%,transparent)}.line-header h2{font-size:18px;letter-spacing:-.035em;font-weight:720;margin:0}.line-header .count{margin-left:auto;color:var(--muted);font-size:12px;padding:5px 10px;background:#f8fafc;border:1px solid var(--line);border-radius:999px}.card{position:relative;padding:24px 0 24px 218px;border-bottom:1px solid var(--line);min-height:150px}.card:last-child{border-bottom:0;padding-bottom:4px}.card-top{position:absolute;left:0;top:25px;width:185px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.badge{color:var(--c);font-size:11px;font-weight:720}.date-tag{font-size:11px;color:var(--muted)}.card h3{font-size:19px;line-height:1.36;letter-spacing:-.028em;margin:0 0 9px;font-weight:710;max-width:880px}.summary{font-size:13px;line-height:1.8;color:#475467;max-width:900px}.why{margin-top:13px;padding:9px 12px;border-radius:7px;background:#f0faf8;color:#23766e;font-size:12px;max-width:900px}.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}.links a{font-size:11px;color:var(--c);text-decoration:none;background:#f8fafc;border:1px solid #edf0f4;border-radius:5px;padding:4px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.coverage{grid-column:2;margin:6px 58px 0;padding:0 24px 24px;border:1px solid var(--line);border-radius:14px;background:#fbfcfe}.coverage .line-header{border-bottom:1px solid var(--line)}.coverage-meta{font-size:12px;color:var(--muted);margin:20px 0 13px}.source-group{margin-top:17px}.source-group h3{font-size:12px;margin-bottom:8px}.source-links{display:flex;flex-wrap:wrap;gap:7px}.source-link{font-size:11px;color:var(--blue);text-decoration:none;padding:5px 9px;background:var(--blue-soft);border-radius:6px}.empty{padding:22px 0;color:var(--muted);font-size:13px}footer{grid-column:2;margin:42px 58px 0;padding:18px 0 34px;border-top:1px solid var(--line);color:#98a2b3;font-size:11px}@media(max-width:850px){.container{display:block}.container:after{display:none}header{position:relative;height:auto;padding:24px 20px;border-right:0;border-bottom:1px solid var(--line)}header:before{margin-bottom:22px}.side-nav{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side-nav a{border:1px solid var(--line)}.header-note{position:relative;left:auto;right:auto;bottom:auto;margin-top:24px}section.line,section.line:first-of-type,.coverage,footer{margin-left:18px;margin-right:18px}section.line:first-of-type{margin-top:34px}.card{padding:20px 0}.card-top{position:static;width:auto;display:flex;flex-direction:row;margin-bottom:10px}.card h3{font-size:17px}.line-header{min-height:74px}.coverage{padding-left:18px;padding-right:18px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.research-readout{margin-top:16px;padding:14px 16px;background:#f7f5ff;border:1px solid #ebe5ff;border-radius:8px;color:#344054;font-size:13px;line-height:1.8}.research-readout strong{font-size:12px;color:#6941c6}.research-readout p{margin:6px 0 0}.research-signal{margin-top:9px;font-size:11px;color:#667085;overflow-wrap:anywhere}.research-signal a{color:#667085}.paper-download{font-weight:700}
+.watchlist-intro{margin:16px 0 2px;padding:11px 13px;border:1px solid #ebe5ff;border-radius:8px;background:#fbfaff;color:#667085;font-size:12px;line-height:1.8}.watchlist-intro a{color:#6941c6;font-weight:700;text-decoration:none}.watchlist-intro span{margin-left:3px}.watchlist-diagnostics{display:block!important;color:#b54708}.hf-rankings{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.hf-rank{display:inline-flex;padding:4px 7px;border-radius:999px;border:1px solid #ebe5ff;background:#fbfaff;color:#6941c6;text-decoration:none;font-size:11px;font-weight:700}.hf-daily{border-color:#d1fadf;background:#f6fef9;color:#027a48}
+.watchlist-indices{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:0 24px 20px;border-bottom:1px solid #eaecf0}.watchlist-index strong{font-size:12px;color:#667085}.watchlist-index ol{list-style:none;margin:9px 0 0;padding:0}.watchlist-entry{font-size:12px;line-height:1.65;margin:7px 0}.watchlist-entry a{color:#344054;text-decoration:none}.watchlist-entry a:hover{color:#6941c6}.watchlist-entry span{color:#6941c6;font-weight:700}@media(max-width:700px){.watchlist-indices{grid-template-columns:1fr;padding:0 16px 16px;gap:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+<div class="title-row"><h1>医药AI情报日报</h1><a class="home-link" href="index.html" aria-label="返回日报目录" title="返回日报目录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M9.5 19.5v-6h5v6"/></svg></a></div>
+    <div class="date">2026-12-21（周一） · 覆盖12月18日至21日，采集截至09:16（北京时间）</div><nav class="side-nav" aria-label="日报板块"><a href="#line1"><i style="--nav-color:#2563eb"></i>医药产业动态</a>
+<a href="#line2"><i style="--nav-color:#0ea5a4"></i>通用AI·业界</a>
+<a href="#line3"><i style="--nav-color:#7c3aed"></i>通用AI·科研</a>
+<a href="#sources"><i style="--nav-color:#64748b"></i>新闻源导航</a></nav><div class="header-note"><strong>每日情报工作台</strong>医药产业与通用 AI 业界、科研精选。</div>
+</header>
+  
+  <section class="line" id="line1">
+    <div class="line-header">
+      <span class="dot" style="background:#2563eb"></span>
+      <h2>💊 医药产业动态</h2>
+      <span class="count">8 条</span>
+    </div>
+    
+    
+    <div class="card" style="--c:#2563eb">
+      <div class="card-top">
+        <span class="badge">诺和诺德</span>
+        <span class="date-tag">2026-12-17</span>
+      </div>
+      <h3>【重点】Glemway获FDA批准：GLP-1＋胰淀素组合进入商业化，定价成为竞争变量</h3>
+      <div class="summary">原始公告于美国东部时间12月17日17:19发布，即北京时间18日06:19，属于本轮覆盖窗口。FDA批准司美格鲁肽＋卡格列肽固定剂量周注射组合Glemway（原CagriSema）用于成人体重管理。REDEFINE 1纳入3,417人：68周持续治疗假设下平均减重22.7%，不论是否坚持治疗的估计为20.4%，相应安慰剂为2.3%和2.8%。公司公布自费首笔低剂量优惠149美元、后续299美元，预计12月底部分远程医疗渠道可订购、次年1月广泛供应。</div>
+      <div class="why">💡 变化在于胰淀素组合从临床竞争转向产品、价格与渠道竞争；新增机制为既有GLP-1治疗提供更多选择。不能把不同估计口径混成一个减重数字，也不能宣称已证实心血管事件获益：官方明确Glemway自身的MACE降低作用尚未知；促销价格不等于所有患者长期实付价格，仍需观察覆盖、耐受性及对原有产品的替代。</div>
+      
+      <div class="links"><a href="https://www.novonordisk-us.com/media/press-releases/fda-approves-glemway-obesity.html" target="_blank">https://www.novonordisk-us.com/media/press-releases/fda-approves-glemway-obesity.html</a><a href="https://www.prnewswire.com/news-releases/fda-approves-novos-glemway-the-first-combination-glp-1-ra-and-amylin-analog-treatment-for-adults-with-obesity-302971286.html" target="_blank">https://www.prnewswire.com/news-releases/fda-approves-novos-glemway-the-first-combination-glp-1-ra-and-amylin-analog-treatment-for-adults-with-obesity-302971286.html</a></div>
+    </div>
+    <div class="card" style="--c:#2563eb">
+      <div class="card-top">
+        <span class="badge">全国单抗类制剂联盟采购办公室</span>
+        <span class="date-tag">2026-12-18</span>
+      </div>
+      <h3>【重点】单抗联盟采购正式文件落地：价格锚点、适应症与产能共同决定带量</h3>
+      <div class="summary">官方2号公告发布采购文件DK-ACP2026-1，涉及7个通用名、8个采购品种、15个品规，12月29日在合肥现场报价。规则一明确差额入围企业可比申报价须不高于锚点①的1.5倍；低于锚点②可拟中选，但计入入围名额且约定采购量为零。适应症覆盖影响带量比例，规则三还考察2025年医保结算数量；首年带量同时受全国需求与承诺国内产能的70%封顶约束。</div>
+      <div class="why">💡 已核对官方公告及采购PDF，不只沿用媒体标题。商业影响是从单纯降价转向价格、既有临床使用、适应症覆盖和可靠供给的联合竞争；生物类似药企业需同步评估组合收入暴露和供应承诺。注意目前仍是规则发布，未产生中选价格或名单；不能把拟中选资格等同于已获得采购量。</div>
+      
+      <div class="links"><a href="https://www.ahyycg.cn/detail/categoryDetail.html?id=4455" target="_blank">https://www.ahyycg.cn/detail/categoryDetail.html?id=4455</a><a href="https://www.nhsa.gov.cn/art/2026/12/18/art_185_23695.html" target="_blank">https://www.nhsa.gov.cn/art/2026/12/18/art_185_23695.html</a><a href="https://www.ahyycg.cn/upload/2026/12-19/16-24-2204911353189685.pdf" target="_blank">https://www.ahyycg.cn/upload/2026/12-19/16-24-2204911353189685.pdf</a><a href="https://www.cls.cn/detail/2566846" target="_blank">https://www.cls.cn/detail/2566846</a></div>
+    </div>
+    <div class="card" style="--c:#2563eb">
+      <div class="card-top">
+        <span class="badge">安斯泰来／辉瑞／默沙东</span>
+        <span class="date-tag">2026-12-18</span>
+      </div>
+      <h3>PADCEV＋Keytruda在日本获批围手术期MIBC，ADC联用进一步前移</h3>
+      <div class="summary">日本厚生劳动省批准恩福妥单抗维多汀＋帕博利珠单抗用于不适合含顺铂化疗的成人肌层浸润性膀胱癌，术前新辅助并在根治性膀胱切除后继续辅助治疗。公告援引EV-303：相对单独手术，复发、进展或死亡风险HR为0.40，死亡风险HR为0.50；≥3级全因不良事件为71.3%，对照为45.9%。</div>
+      <div class="why">💡 实质变化是将ADC＋免疫治疗从晚期疾病进一步推进到根治意图的较早阶段，并拓展日本市场。适用人群和地区批准标签必须区分；试验纳入不适合或拒绝顺铂者，不能据此扩大本次日本获批人群。相对风险降低不等于绝对获益，无新安全信号也不等于低毒性。</div>
+      
+      <div class="links"><a href="https://www.prnewswire.com/news-releases/padcev-enfortumab-vedotin-in-combination-with-keytruda-pembrolizumab-approved-in-japan-as-the-first-and-only-perioperative-treatment-option-for-cisplatin-ineligible-adults-with-muscle-invasive-bladder-cancer-302971703.html" target="_blank">https://www.prnewswire.com/news-releases/padcev-enfortumab-vedotin-in-combination-with-keytruda-pembrolizumab-approved-in-japan-as-the-first-and-only-perioperative-treatment-option-for-cisplatin-ineligible-adults-with-muscle-invasive-bladder-cancer-302971703.html</a></div>
+    </div>
+    <div class="card" style="--c:#2563eb">
+      <div class="card-top">
+        <span class="badge">歌礼制药</span>
+        <span class="date-tag">2026-12-20</span>
+      </div>
+      <h3>歌礼启动每周一次口服ASC36_37o FDC美国Ⅰ期，四受体机制采用两肽组合</h3>
+      <div class="summary">原始公告20日19:10 ET发布，即北京时间21日08:10。歌礼称在FDA IND放行后启动ASC36_37o FDC随机、双盲、安慰剂对照Ⅰ期，评估肥胖或超重成人单次及多次递增剂量的安全性、耐受性、PK与PD。单片包含胰淀素受体激动肽ASC36和GLP-1R／GIPR／GCGR三重激动肽ASC37，拟实现每周一次口服。公司报告非人灵长类半衰期分别最长200小时和96小时，并提供动物模型口服生物利用度及联合减重数据。</div>
+      <div class="why">💡 价值是把长效多肽与口服递送组合，探索降低给药负担的新剂型路径。严格区分：这是两种肽的固定剂量组合，不是单个四靶点分子；已启动Ⅰ期不等于证明人体每周口服有效，半衰期和减重优势均为前临床证据，后续关注人体PK变异、耐受性及有效暴露。</div>
+      
+      <div class="links"><a href="https://www.prnewswire.com/news-releases/ascletis-announces-initiation-of-us-phase-i-study-of-asc3637o-fdc-a-potentially-first-in-class-once-weekly-oral-quadruple-peptide-agonist-targeting-amylin-receptor-glp-1r-gipr-and-gcgr-for-the-treatment-of-obesity-302971744.html" target="_blank">https://www.prnewswire.com/news-releases/ascletis-announces-initiation-of-us-phase-i-study-of-asc3637o-fdc-a-potentially-first-in-class-once-weekly-oral-quadruple-peptide-agonist-targeting-amylin-receptor-glp-1r-gipr-and-gcgr-for-the-treatment-of-obesity-302971744.html</a></div>
+    </div>
+    <div class="card" style="--c:#2563eb">
+      <div class="card-top">
+        <span class="badge">华东医药</span>
+        <span class="date-tag">2026-12-18</span>
+      </div>
+      <h3>华东医药雷珠单抗生物类似药获批，眼科商业化与糖尿病并发症布局衔接</h3>
+      <div class="summary">药智18日原文报道公司当日公告：全资子公司中美华东获雷珠单抗注射液HJY28注册证书，覆盖成人湿性AMD、DME、DR、RVO及CNV相关视力损害，以及特定早产儿视网膜病变。该品种是公司眼科生物药首个商业化落地产品；报道援引与原研诺适得比较的随机双盲Ⅲ期研究，称主要视力及相关眼底指标相当。</div>
+      <div class="why">💡 这是药品注册和商业化事件，而非医疗AI消息。业务意义是利用已有慢病网络连接糖尿病治疗与眼部并发症，进入竞争已较成熟的抗VEGF市场。生物类似药获批不代表疗效优于原研，也不自动解决注射频次与依从性问题；本轮读到原始行业报道，未独立取得公司注册证书及完整试验数据。</div>
+      
+      <div class="links"><a href="https://news.yaozh.com/archive/49619.html" target="_blank">https://news.yaozh.com/archive/49619.html</a></div>
+    </div>
+    <div class="card" style="--c:#2563eb">
+      <div class="card-top">
+        <span class="badge">Zealand Pharma</span>
+        <span class="date-tag">2026-12-18</span>
+      </div>
+      <h3>Zealand暂缓ZP6590长效GIPⅠ期，企业称与新动物数据及战略评估有关</h3>
+      <div class="summary">BioSpace18日原文及当日更新报道，Zealand暂时停止长效GIP受体激动剂ZP6590Ⅰ期研究；登记理由为申办方出于战略原因暂停。公司发言人告诉记者，决定是在看到新的非临床动物数据后作出。该候选拟与其他治疗性肽共配，原研究主要评估递增剂量的安全性、耐受性及药代动力学。</div>
+      <div class="why">💡 对于组合减重开发，单一组分的前临床更新仍可能改变早期试验和资源配置；组合增效不能替代各组分安全性与暴露确认。现有证据不支持推断具体毒性、永久终止或FDA强制临床搁置，后续需看公司更新和试验恢复条件。</div>
+      
+      <div class="links"><a href="https://www.biospace.com/drug-development/zealand-suspends-long-acting-gip-trial-for-strategic-reasons" target="_blank">https://www.biospace.com/drug-development/zealand-suspends-long-acting-gip-trial-for-strategic-reasons</a></div>
+    </div>
+    <div class="card" style="--c:#2563eb">
+      <div class="card-top">
+        <span class="badge">肽盛生物</span>
+        <span class="date-tag">2026-12-21</span>
+      </div>
+      <h3>肽盛生物完成近亿元Pre-A＋融资，投入口服环肽、核药靶向肽与湿实验数据体系</h3>
+      <div class="summary">动脉网21日08:00首发并由医药魔方转载：肽盛生物完成近亿元Pre-A＋轮，投资方包括中山安士制药、格力产投、濠麦科技、中山创投、医药魔方及凯乘资本。资金用于口服环肽、核药靶向肽核心管线和多靶点筛选平台，公司拟将筛选数据持续用于多肽设计模型迭代，推进候选至PCC。</div>
+      <div class="why">💡 属于药物研发融资，重点不是模型宣传，而是产业资本把实验产能、递送路径和可重复亲和力数据连接起来。公司所述库容量、数十亿数据点和3—6天验证周期均为企业口径，本轮未独立审计；融资不等于临床验证，重点跟踪PCC、可开发性及后续IND实质里程碑。</div>
+      
+      <div class="links"><a href="https://www.vbdata.cn/1519110496" target="_blank">https://www.vbdata.cn/1519110496</a><a href="https://bydrug.pharmcube.com/news/detail/56c7dc2c430d6d288c60597ef632733e" target="_blank">https://bydrug.pharmcube.com/news/detail/56c7dc2c430d6d288c60597ef632733e</a></div>
+    </div>
+    <div class="card" style="--c:#2563eb">
+      <div class="card-top">
+        <span class="badge">凯莱英</span>
+        <span class="date-tag">2026-12-18</span>
+      </div>
+      <h3>凯莱英天津2基地完成首次EMA协调制剂上市前检查，国际供应质量能力推进</h3>
+      <div class="summary">公司18日原始公告称天津2基地完成首次由EMA协调的制剂上市前检查，涉及一款新活性成分胶囊的开发与生产。四天现场检查覆盖物料仓储、制造、QC／QA、包装标签和设备；该产品此前已接受NMPA上市前检查并在中国获上市许可。</div>
+      <div class="why">💡 对CDMO业务的意义在于制剂端的国际注册支持与质量体系，而不是单纯扩产；检查在正常生产期间开展，也体现日常检查准备要求。公告明确：完成EMA协调PAI不构成其他市场上市许可，不能将质量里程碑写成欧盟药品获批。</div>
+      
+      <div class="links"><a href="https://www.prnewswire.com/news-releases/asymchem-successfully-completes-its-first-ema-coordinated-pre-approval-inspection-at-tianjin-2-site-302971487.html" target="_blank">https://www.prnewswire.com/news-releases/asymchem-successfully-completes-its-first-ema-coordinated-pre-approval-inspection-at-tianjin-2-site-302971487.html</a></div>
+    </div>
+  </section>
+  <section class="line" id="line2">
+    <div class="line-header">
+      <span class="dot" style="background:#0ea5a4"></span>
+      <h2>🏭 通用AI·业界</h2>
+      <span class="count">2 条</span>
+    </div>
+    
+    
+    <div class="card" style="--c:#0ea5a4">
+      <div class="card-top">
+        <span class="badge">Google DeepMind</span>
+        <span class="date-tag">2026-12-18</span>
+      </div>
+      <h3>【重点】Gemini Helium把高频Agent与编程任务推向更低成本，需按推理档位评估</h3>
+      <div class="summary">Google18日发布Helium：相对Hydrogen，官方称默认推理档匹配其最高智能得分且输出token减少逾40%；内部实时编程中medium档估计成本下降20%—30%，xhigh档编码回合最快约两倍，取消或回滚编辑减少40%。API输入／输出价格为每百万token 1.50／7.50美元，支持1M上下文，并进入API、AI Studio、Antigravity和Gemini。独立Artificial Analysis页面本轮读回xhigh智能指数55、每任务成本3.80美元。</div>
+      <div class="why">💡 实质变化是为高频工具调用和并行子Agent提供更可用的成本—能力组合，而非仅增大模型。可优先用于范围明确的代码修改、检索核对及分工执行；官方内部成本与取消率不等于普遍生产收益。独立榜显示high得分50、medium为40、minimal为21，降档会牺牲能力；xhigh每任务11.2分钟并非全市场最快，长上下文与更少token也不保证事实无误。上线仍须任务级回归、原文证据及受控写权限。</div>
+      
+      <div class="links"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/</a><a href="https://artificialanalysis.ai/models/gemini-helium" target="_blank">https://artificialanalysis.ai/models/gemini-helium</a><a href="https://latent.space/p/ainews-gpt-live-1-2/" target="_blank">https://latent.space/p/ainews-gpt-live-1-2/</a></div>
+    </div>
+    <div class="card" style="--c:#0ea5a4">
+      <div class="card-top">
+        <span class="badge">OpenAI</span>
+        <span class="date-tag">2026-12-18</span>
+      </div>
+      <h3>【重点】GPT-Live-1.2原生全双工视频：从轮流问答转向持续看、听与执行协同</h3>
+      <div class="summary">OpenAI18日将原生全双工扩展到视频，使模型同时听、说和处理相机或共享屏幕，并按需向更强模型委派复杂任务；API同步开放并加入speech_eagerness调节发言积极度。付费ChatGPT移动端、Codex及Dots更新默认语音模型。官方报告在5个视频基准中4个领先或持平；合作方HubSpot报告80个口头请求中79个成功委派给Breeze执行CRM动作，属于小样本合作方测试。</div>
+      <div class="why">💡 应用模式从等用户说完再回答，转向随现场变化持续指导与对话—工具执行协调，适用于设备排障、软件上手和远程产品支持。相较既有全双工音频，新增的是原生视频流与屏幕观察，不等于模型自动拥有软件写权限。官方明确会漏快速动作、误读小字，甚至误判跳过的步骤已完成；采集开关、敏感屏幕内容、动作授权和完成回执仍须分开治理，不能以语音流畅代替任务成功。</div>
+      
+      <div class="links"><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank">https://openai.com/index/introducing-gpt-live-1-2/</a><a href="https://latent.space/p/ainews-gpt-live-1-2/" target="_blank">https://latent.space/p/ainews-gpt-live-1-2/</a></div>
+    </div>
+  </section>
+  <section class="line" id="line3">
+    <div class="line-header">
+      <span class="dot" style="background:#7c3aed"></span>
+      <h2>🔬 通用AI·科研</h2>
+      <span class="count">8 条</span>
+    </div>
+    <div class="watchlist-intro"><a href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">周榜Top5 · 当周固定</a> <span>（2026-W51 · 抓取 2026-12-21T01:00:22.807276+00:00 · ok）</span> · <a href="https://huggingface.co/papers/date/2026-12-18" target="_blank" rel="noopener noreferrer">日榜Top3 · 每日更新</a> <span>（2026-12-18 · 抓取 2026-12-21T01:02:20.746342+00:00 · ok）</span> · <span class="watchlist-diagnostics">诊断：周榜2026-W51于12月21日09:00北京时间抓取后冻结，作为本周固定阅读；论文首发／版本日期另列，不作为21日新稿。；21日日榜尚未发布：本轮CLI明确可查询的最大日期为18日，18日官方网页与CLI Top3已逐ID、名次核对；使用真实18日榜，保留预采集错误与实际恢复时刻。；周榜第3论文仅按固定榜单要求保留，阅读重点为通用Agent训练机制，不恢复医疗AI／医疗IT新闻板块。</span></div><div class="watchlist-indices"><div class="watchlist-index"><strong>周榜固定阅读</strong><ol><li class="watchlist-entry weekly"><a href="https://huggingface.co/papers/2612.22573" target="_blank" rel="noopener noreferrer"><span>#1</span> 360°-JEPA: Latent Prediction Is All You Need</a></li><li class="watchlist-entry weekly"><a href="https://huggingface.co/papers/2612.18501" target="_blank" rel="noopener noreferrer"><span>#2</span> OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</a></li><li class="watchlist-entry weekly"><a href="https://huggingface.co/papers/2612.16318" target="_blank" rel="noopener noreferrer"><span>#3</span> LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence</a></li><li class="watchlist-entry weekly"><a href="https://huggingface.co/papers/2612.11568" target="_blank" rel="noopener noreferrer"><span>#4</span> What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction</a></li><li class="watchlist-entry weekly"><a href="https://huggingface.co/papers/2612.20313" target="_blank" rel="noopener noreferrer"><span>#5</span> NexTron: Next-Generation Training Engine for Frontier Models</a></li></ol></div><div class="watchlist-index"><strong>每日榜单</strong><ol><li class="watchlist-entry daily"><a href="https://huggingface.co/papers/2612.23279" target="_blank" rel="noopener noreferrer"><span>#1</span> AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks</a></li><li class="watchlist-entry daily"><a href="https://huggingface.co/papers/2612.28817" target="_blank" rel="noopener noreferrer"><span>#2</span> ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments</a></li><li class="watchlist-entry daily"><a href="https://huggingface.co/papers/2612.29160" target="_blank" rel="noopener noreferrer"><span>#3</span> ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices</a></li></ol></div></div>
+    
+    <div class="card" style="--c:#7c3aed">
+      <div class="card-top">
+        <span class="badge">北京大学DAGroup／Monash／UCSB</span>
+        <span class="date-tag">2026-12-17</span>
+      </div>
+      <h3>【重点】ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices</h3>
+      <div class="summary"><strong>中文摘要</strong> 12月17日首发，18日日榜第3；不是21日新论文。ESPA联合优化本地MoE推理、上下文和工具链：LUMI以SSD—主存—GPU分层专家缓存支持超出设备内存的权重；Log-Structured Context复用增量前缀；FusedSearch把查询、抓取和摘录融合为一次有截止时间的操作。作者在24GB GPU＋192GB主存的笔记本运行1.6T模型，解码2.07 token/s；另报告12GB内存手机运行748B模型。</div>
+      <div class="why">💡 重点是通过系统级数据搬运优化改变端侧助手的容量与持续工作流成本，并把用户授权、来源标记和凭证隔离纳入执行层；不是宣称万亿权重能塞入24GB显存。</div>
+      <div class="hf-rankings" aria-label="Hugging Face榜单名次"><a class="hf-rank hf-daily" href="https://huggingface.co/papers/date/2026-12-18" target="_blank" rel="noopener noreferrer">日榜 #3 · 每日更新</a></div><div class="research-readout"><strong>中文解读 · 应用与局限</strong><p>原文表2—4和4.3节区分模型容量、吞吐与硬件条件：15.1倍解码优势仅对应128GiB Mac上的DeepSeek-V4.1-Flash原生低比特版本，其他多个驻留内存模型约持平或小幅提升。1.6T模型专家权重约765.6GiB，仍需大容量高速存储且速度有限。上下文复用使Qwen3.6后续TTFT从约3秒降至0.05—0.08秒；20次检索中返回文本中位数从18,779降到3,087字符，但实际读到的3页均值从2.15降至1.85，截止时间会降低覆盖。适合隐私敏感、允许较慢响应的本地知识与应用助手。边界：KV迁移成本有建模而非实测部分且输出质量待验证；部分长文折叠测试为合成任务，压缩会漏实体；授权与提示分隔不是全面抗注入证明，不能去掉人工审批和结果读回。</p></div><div class="links"><a href="https://arxiv.org/abs/2612.29160" target="_blank" rel="noopener noreferrer">论文原文页</a></div><div class="links"><a class="paper-download" href="https://arxiv.org/pdf/2612.29160" target="_blank" rel="noopener noreferrer">原文 PDF 下载</a></div><div class="research-signal">热度证据：<a href="https://huggingface.co/papers/date/2026-12-18" target="_blank" rel="noopener noreferrer">Hugging Face · 论文 arXiv:2612.29160 · 官方Daily排名 · 3 · 2026-12-18 · 2026-12-21T01:02:20.746342+00:00</a></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.29160" target="_blank">https://arxiv.org/abs/2612.29160</a><a href="https://huggingface.co/papers/2612.29160" target="_blank">https://huggingface.co/papers/2612.29160</a></div>
+    </div>
+    <div class="card" style="--c:#7c3aed">
+      <div class="card-top">
+        <span class="badge">Johns Hopkins／UCSD等联合团队</span>
+        <span class="date-tag">2026-12-11</span>
+      </div>
+      <h3>【重点】OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</h3>
+      <div class="summary"><strong>中文摘要</strong> 12月11日arXiv首发，2026-W51周榜第2，为本周固定阅读。基准包括7个物理子领域50个任务，其中41个开放问题；每题冻结文献参考，使用程序化验证器按有效提交、复现参考、超越参考及预设进展分级。作者在20种模型—Harness配置、1,200次自主研究中报告30个开放问题出现超参考进展，并经独立复核与文献比对识别35项科学结果。</div>
+      <div class="why">💡 技术与评测模式从会写研究文字转向能提交可复核证据，适合检验长时Agent是否真的推进研究，而非只产出像论文的答案。</div>
+      <div class="hf-rankings" aria-label="Hugging Face榜单名次"><a class="hf-rank hf-weekly" href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">上周周榜 #2 · 当周固定</a></div><div class="research-readout"><strong>中文解读 · 应用与局限</strong><p>方法关键在验证与专家治理：所有50题接受领域专家对抗测试，回归集1,482例含1,066例无效或攻击提交；轨迹审计检查文献截止、约束、验证器完整性及模型身份，最终提交在洁净环境重新核验。6小时、8 CPU核预算下，最高Full分50.9；证明与认证计算比构造、优化更容易超越参考，优化评测仅7.3%达预设最高进展。可用于科研Agent的参考冻结、证据包、工具预算和HITL复核设计。边界：30个问题有进展不等于30个未解问题被彻底解决；35项结果仍是作者验证口径，基准偏可程序验证的理论／计算问题，不代表自主完成湿实验或取代科学家；模型、提示、Harness和预算共同决定成绩。</p></div><div class="links"><a href="https://arxiv.org/abs/2612.18501" target="_blank" rel="noopener noreferrer">论文原文页</a></div><div class="links"><a class="paper-download" href="https://arxiv.org/pdf/2612.18501" target="_blank" rel="noopener noreferrer">原文 PDF 下载</a></div><div class="research-signal">热度证据：<a href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">Hugging Face · 论文 arXiv:2612.18501 · 官方Weekly冻结排名 · 2 · 2026-W51 · 2026-12-21T01:00:22.807276+00:00</a></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.18501" target="_blank">https://arxiv.org/abs/2612.18501</a><a href="https://huggingface.co/papers/2612.18501" target="_blank">https://huggingface.co/papers/2612.18501</a></div>
+    </div>
+    <div class="card" style="--c:#7c3aed">
+      <div class="card-top">
+        <span class="badge">Physion Labs</span>
+        <span class="date-tag">2026-12-12</span>
+      </div>
+      <h3>【重点】NexTron: Next-Generation Training Engine for Frontier Models</h3>
+      <div class="summary"><strong>中文摘要</strong> 12月12日首发，2026-W51周榜第5，为当周固定阅读。NexTron将持续模型状态放在主机RAM、GPU HBM仅保留计算工作集，以流式加载、数据移动重叠和并行调度减少显存约束。作者在14个4B—2.8T稠密／MoE模型、8—224张H100上报告BF16最高54.9% MFU，35B MoE扩到224卡保持97.5%弱扩展效率，并支持2.8T模型百万token全参训练。</div>
+      <div class="why">💡 重点是改变训练状态的放置与调度，而非以降精度换容量；在相同GPU预算下扩大可训练模型和上下文，影响训练与在线RL成本。</div>
+      <div class="hf-rankings" aria-label="Hugging Face榜单名次"><a class="hf-rank hf-weekly" href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">上周周榜 #5 · 当周固定</a></div><div class="research-readout"><strong>中文解读 · 应用与局限</strong><p>原文第2、4、6、8及10节明确BF16计算、FP32主权重和优化器状态；比较公开Megatron Bridge最快记录时，模型相关每GPU吞吐为1.13—6.6倍，不能拿21.4倍的其他基线最高值当统一收益。8张MI325X上最高45.6% MFU；相同模型数据对比H200的吞吐提升1.22—1.67倍，但部分最大模型的样本长度不同。Qwen3.8-27B的16卡GRPO迭代相对不同veRL／Miles后端为1.30—3.26倍。可用于显存受限的微调、长上下文和RL后端评估。边界：RAM容量、带宽、PCIe／RDMA、样本packing及对比实现影响效果；MFU峰值、弱扩展与长上下文数字来自不同配置；吞吐不直接证明最终模型能力、全周期总成本或长期稳定性。</p></div><div class="links"><a href="https://arxiv.org/abs/2612.20313" target="_blank" rel="noopener noreferrer">论文原文页</a></div><div class="links"><a class="paper-download" href="https://arxiv.org/pdf/2612.20313" target="_blank" rel="noopener noreferrer">原文 PDF 下载</a></div><div class="research-signal">热度证据：<a href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">Hugging Face · 论文 arXiv:2612.20313 · 官方Weekly冻结排名 · 5 · 2026-W51 · 2026-12-21T01:00:22.807276+00:00</a></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.20313" target="_blank">https://arxiv.org/abs/2612.20313</a><a href="https://huggingface.co/papers/2612.20313" target="_blank">https://huggingface.co/papers/2612.20313</a></div>
+    </div>
+    <div class="card" style="--c:#7c3aed">
+      <div class="card-top">
+        <span class="badge">InfRec／NUS／中科院等联合团队</span>
+        <span class="date-tag">2026-12-17</span>
+      </div>
+      <h3>ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments</h3>
+      <div class="summary"><strong>中文摘要</strong> 12月17日首发，18日日榜第2。该物理仿真基准有12个场景、5个领域和48类任务，以相同初态配对标准／抽象指令，共96个独立变体；High-Level轨隔离认知决策，Native轨提供底盘、关节和抓手控制。10种完整Agent配置中最好完成44/96（45.8%），20位人类首试为846/960（88.1%），突发事件任务总体仅4/240完成。</div>
+      <div class="why">💡 把理解目标、探索环境、执行动作与稳定完成分开检验，直接揭示从会规划到能可靠做完的落差。</div>
+      <div class="hf-rankings" aria-label="Hugging Face榜单名次"><a class="hf-rank hf-daily" href="https://huggingface.co/papers/date/2026-12-18" target="_blank" rel="noopener noreferrer">日榜 #2 · 每日更新</a></div><div class="research-readout"><strong>中文解读 · 应用与局限</strong><p>同一Astra模型的H0最小Harness完成17/96，VISTA结构化视觉记忆达44/96，Codex为39/96；但VISTA约消耗4.3倍token，差异不是记忆模块的纯因果效果。Native要求放下物体后的真实支撑、稳定和接触终止，不能凭调用回执判成功；48/48只是特权状态规划回放证明固定初态可解，不是自主视觉操作达到满分。可用于受控软件／机器人Agent的目标谓词、预算、异常恢复及动作后读回评测。边界：High-Level仅单个公开seed、每变体一次计分，不同配置保留原生预算；抽象指令探索可缩小理解差距却仍降低强Agent完成率，尚需私有多seed与真实世界验证。</p></div><div class="links"><a href="https://arxiv.org/abs/2612.28817" target="_blank" rel="noopener noreferrer">论文原文页</a></div><div class="links"><a class="paper-download" href="https://arxiv.org/pdf/2612.28817" target="_blank" rel="noopener noreferrer">原文 PDF 下载</a></div><div class="research-signal">热度证据：<a href="https://huggingface.co/papers/date/2026-12-18" target="_blank" rel="noopener noreferrer">Hugging Face · 论文 arXiv:2612.28817 · 官方Daily排名 · 2 · 2026-12-18 · 2026-12-21T01:02:20.746342+00:00</a></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.28817" target="_blank">https://arxiv.org/abs/2612.28817</a><a href="https://huggingface.co/papers/2612.28817" target="_blank">https://huggingface.co/papers/2612.28817</a></div>
+    </div>
+    <div class="card" style="--c:#7c3aed">
+      <div class="card-top">
+        <span class="badge">lab260／BitmanagerAI</span>
+        <span class="date-tag">2026-12-14</span>
+      </div>
+      <h3>AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks</h3>
+      <div class="summary"><strong>中文摘要</strong> 12月14日首发，18日日榜第1，属于新上榜近期论文。W2V-BERT 2.0前端与扩大的AASIST谱—时图后端结合，在42个语料、40多种语言、26,000小时数据上训练。作者在15个公共测试集得到4.05% pooled EER，对全部15集均可比较的最佳已发布系统为16.29%；在所有系统共同、且不进入训练的9集上为3.44%对10.34%。</div>
+      <div class="why">💡 实质价值是把反深伪从单一数据集高分推进到跨生成器、语言和信道评测，避免用一个“接近解决”的基准误判生产安全。</div>
+      <div class="hf-rankings" aria-label="Hugging Face榜单名次"><a class="hf-rank hf-daily" href="https://huggingface.co/papers/date/2026-12-18" target="_blank" rel="noopener noreferrer">日榜 #1 · 每日更新</a></div><div class="research-readout"><strong>中文解读 · 应用与局限</strong><p>80多个受控训练实验发现前端、训练混合和增强比只换更复杂的头更关键；无增强时pooled EER恶化59%，KAN层在规模化时未带来益处，但谱—时图后端仍优于同规模通用头。20个测试集里16个最优是作者结果，公开Arena含76系统、34数据集；这些不是HF点赞数字。可用于录音内容审核及语音欺诈风控的多层辅助检测。边界：主评测仅单个4.04秒片段，pooled均值受大集支配；固定阈值跨域不可靠，未知商业声线、对抗滤波和单元拼接仍较弱；部分伪造、歌声、重放、实时流及端侧部署未验证。EER不能直接当真实业务误判率，必须本域校准并保留人工复核。</p></div><div class="links"><a href="https://arxiv.org/abs/2612.23279" target="_blank" rel="noopener noreferrer">论文原文页</a></div><div class="links"><a class="paper-download" href="https://arxiv.org/pdf/2612.23279" target="_blank" rel="noopener noreferrer">原文 PDF 下载</a></div><div class="research-signal">热度证据：<a href="https://huggingface.co/papers/date/2026-12-18" target="_blank" rel="noopener noreferrer">Hugging Face · 论文 arXiv:2612.23279 · 官方Daily排名 · 1 · 2026-12-18 · 2026-12-21T01:02:20.746342+00:00</a></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.23279" target="_blank">https://arxiv.org/abs/2612.23279</a><a href="https://huggingface.co/papers/2612.23279" target="_blank">https://huggingface.co/papers/2612.23279</a></div>
+    </div>
+    <div class="card" style="--c:#7c3aed">
+      <div class="card-top">
+        <span class="badge">DeepCybo／武汉大学／中关村等联合团队</span>
+        <span class="date-tag">2026-12-14</span>
+      </div>
+      <h3>360°-JEPA: Latent Prediction Is All You Need</h3>
+      <div class="summary"><strong>中文摘要</strong> 12月14日首发、15日修订v2，2026-W51周榜第1，为当周固定阅读。方法利用固定光心全景旋转下的精确物理射线对应，对普通预训练视觉编码器做潜在表示预测适配。85k无标签全景单遍训练后部署仍使用原编码器；作者报告DINOv3-L极区语义mIoU从19.72到46.78，另一连续目标配置深度δ1从67.25%到78.19%，并在16个骨干中15个提升旋转分割。</div>
+      <div class="why">💡 改变的是几何监督而非新增球面专用架构，以轻量无标签适配降低普通视觉基础模型在全景上的投影漂移。</div>
+      <div class="hf-rankings" aria-label="Hugging Face榜单名次"><a class="hf-rank hf-weekly" href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">上周周榜 #1 · 当周固定</a></div><div class="research-readout"><strong>中文解读 · 应用与局限</strong><p>原文2×2因子实验把连续／原型目标与同帧／跨帧监督拆开，显示跨帧可见射线预测对方向稳定性重要；两种目标在分割与深度任务的收益不同，不能将各配置峰值说成同一模型全面最优。训练成本随硬件为约0.411—1.51 GPU小时，丢弃教师和预测器后推理开销不增加；最大6.7B骨干达到54.98正向／54.49旋转mIoU。适用于360摄像、巡检与空间感知的表示适配。边界：精确对应仅适用于固定光心旋转，不覆盖相机平移、视差和动态遮挡；步长16表示不足以保证细粒度恢复，长时室内继续训练可能导致室外漂移，几何损失也非裸编码器严格等变性的代数保证。</p></div><div class="links"><a href="https://arxiv.org/abs/2612.22573" target="_blank" rel="noopener noreferrer">论文原文页</a></div><div class="links"><a class="paper-download" href="https://arxiv.org/pdf/2612.22573" target="_blank" rel="noopener noreferrer">原文 PDF 下载</a></div><div class="research-signal">热度证据：<a href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">Hugging Face · 论文 arXiv:2612.22573 · 官方Weekly冻结排名 · 1 · 2026-W51 · 2026-12-21T01:00:22.807276+00:00</a></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.22573" target="_blank">https://arxiv.org/abs/2612.22573</a><a href="https://huggingface.co/papers/2612.22573" target="_blank">https://huggingface.co/papers/2612.22573</a></div>
+    </div>
+    <div class="card" style="--c:#7c3aed">
+      <div class="card-top">
+        <span class="badge">复旦大学／上海创智学院／北京师范大学</span>
+        <span class="date-tag">2026-12-07</span>
+      </div>
+      <h3>What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction</h3>
+      <div class="summary"><strong>中文摘要</strong> 12月7日首发，2026-W51周榜第4，为固定阅读而非本日新稿。论文以用户下一条回复实际回应的内容作为注意力代理，构建40,375轮基准；近半数关注点不在助手回复末尾，关注点之后的新内容主动采纳不足1%。受控多轮实验显示限制每轮可接收内容会显著降低成功率，而优先呈现准确预测的重点可减少回合；现有LLM对非末端关注点的top-1命中均低于46%。</div>
+      <div class="why">💡 从“答得相关且全面”转向“当前关键点能否被用户接收”，对业务助手的结果前置和协作成本评估有直接意义。</div>
+      <div class="hf-rankings" aria-label="Hugging Face榜单名次"><a class="hf-rank hf-weekly" href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">上周周榜 #4 · 当周固定</a></div><div class="research-readout"><strong>中文解读 · 应用与局限</strong><p>原文用7,265个会话构建主基准，并在4,283例官方测试集中比较定位命中和精度；监督标注基于后续回复而非阅读时直接测量。缩减接收内容的实验与精确重点前置应区分：前者展示风险，后者使用准确预测条件，不代表现有模型已能稳健做到。用户画像、长期记忆及个人Agent框架提升有限；SFT也可能造成位置捷径和通用工具能力遗忘。适合把“是否完成、结果、剩余阻塞”先呈现，再按需展开；不能简单推导越短越好。边界：编码任务占比高，排除无明确文本锚点的回复，注意力代理不等同眼动或完整认知，迁移到其他业务需实测。</p></div><div class="links"><a href="https://arxiv.org/abs/2612.11568" target="_blank" rel="noopener noreferrer">论文原文页</a></div><div class="links"><a class="paper-download" href="https://arxiv.org/pdf/2612.11568" target="_blank" rel="noopener noreferrer">原文 PDF 下载</a></div><div class="research-signal">热度证据：<a href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">Hugging Face · 论文 arXiv:2612.11568 · 官方Weekly冻结排名 · 4 · 2026-W51 · 2026-12-21T01:00:22.807276+00:00</a></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.11568" target="_blank">https://arxiv.org/abs/2612.11568</a><a href="https://huggingface.co/papers/2612.11568" target="_blank">https://huggingface.co/papers/2612.11568</a></div>
+    </div>
+    <div class="card" style="--c:#7c3aed">
+      <div class="card-top">
+        <span class="badge">LingSante Team／inclusionAI</span>
+        <span class="date-tag">2026-12-10</span>
+      </div>
+      <h3>LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence</h3>
+      <div class="summary"><strong>中文摘要</strong> 12月10日首发，2026-W51周榜第3；本条仅按固定Top5原样保留，不恢复医疗AI新闻板块。560B总参数、每token激活25B的开放权重MoE，以混合预训练、长程交互训练和多教师on-policy蒸馏整合能力；E-MOPD对指定任务的成功轨迹裁去负蒸馏系数，试图保留学生不同于教师但有效的解法。</div>
+      <div class="why">💡 本次阅读重点是可迁移的长时Agent训练、团队信用分配与多教师能力整合，不把医疗基准或模型宣传当作临床有效性证明。</div>
+      <div class="hf-rankings" aria-label="Hugging Face榜单名次"><a class="hf-rank hf-weekly" href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">上周周榜 #3 · 当周固定</a></div><div class="research-readout"><strong>中文解读 · 应用与局限</strong><p>原文第6—7节中，主Agent负责交叉核对子报告，训练时独立裁判按报告相关性、事实与证据判 helpful／harmful／neutral，再对团队优势做门控，而非把最终成败无差别分给所有参与者。作者报告多Agent使DeepSearchQA由94.71%到95.92%、工具HLE由72.22%到74.87%；信用感知训练相对只用准确率的联合RL少24.5%关键路径步骤。E-MOPD仅在选定成功任务截断负反馈，并同时调整任务采样／权重。可借鉴到跨部门Agent的证据归因和训练评测；不能把这些训练机制误称为已经部署的业务审批流程。边界：教师混合、采样和训练设置同时变化，部分实验不能隔离门控的因果收益；内部基准、单／多Agent设置及不同预算不可混比，开放权重也不等于临床部署授权。</p></div><div class="links"><a href="https://arxiv.org/abs/2612.16318" target="_blank" rel="noopener noreferrer">论文原文页</a></div><div class="links"><a class="paper-download" href="https://arxiv.org/pdf/2612.16318" target="_blank" rel="noopener noreferrer">原文 PDF 下载</a></div><div class="research-signal">热度证据：<a href="https://huggingface.co/papers/week/2026-W51" target="_blank" rel="noopener noreferrer">Hugging Face · 论文 arXiv:2612.16318 · 官方Weekly冻结排名 · 3 · 2026-W51 · 2026-12-21T01:00:22.807276+00:00</a></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.16318" target="_blank">https://arxiv.org/abs/2612.16318</a><a href="https://huggingface.co/papers/2612.16318" target="_blank">https://huggingface.co/papers/2612.16318</a></div>
+    </div>
+  </section>
+<section class="coverage" id="sources"><div class="line-header"><span class="dot" style="background:#64748b"></span><h2>🌐 新闻源导航</h2></div><p class="coverage-meta">公开来源目录；列入导航不代表本轮已完成检查。</p><div class="source-group"><h3>医药产业、监管与资本市场</h3><div class="source-links"><a class="source-link" href="https://www.wuxiapptec.com/news" target="_blank" rel="noopener noreferrer">药明康德</a><a class="source-link" href="https://www.pharmcube.com/" target="_blank" rel="noopener noreferrer">医药魔方</a><a class="source-link" href="https://www.yypm.net/" target="_blank" rel="noopener noreferrer">E药经理人</a><a class="source-link" href="https://www.yaozh.com/" target="_blank" rel="noopener noreferrer">药智网</a><a class="source-link" href="https://www.menet.com.cn/" target="_blank" rel="noopener noreferrer">米内网</a><a class="source-link" href="https://www.jianzhiju.cn/" target="_blank" rel="noopener noreferrer">健识局</a><a class="source-link" href="https://www.cco.com.cn/" target="_blank" rel="noopener noreferrer">赛柏蓝</a><a class="source-link" href="https://www.fiercepharma.com/" target="_blank" rel="noopener noreferrer">FiercePharma</a><a class="source-link" href="https://www.biopharmadive.com/" target="_blank" rel="noopener noreferrer">BioPharma Dive</a><a class="source-link" href="https://endpts.com/" target="_blank" rel="noopener noreferrer">Endpoints News</a><a class="source-link" href="https://www.reuters.com/business/healthcare-pharmaceuticals/" target="_blank" rel="noopener noreferrer">Reuters Health</a><a class="source-link" href="https://www.fda.gov/news-events/press-announcements" target="_blank" rel="noopener noreferrer">FDA</a><a class="source-link" href="https://www.ema.europa.eu/en/news-events" target="_blank" rel="noopener noreferrer">EMA</a><a class="source-link" href="https://www.cde.org.cn/" target="_blank" rel="noopener noreferrer">CDE</a><a class="source-link" href="https://www.nmpa.gov.cn/" target="_blank" rel="noopener noreferrer">国家药监局</a><a class="source-link" href="https://clinicaltrials.gov/" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov</a><a class="source-link" href="https://www.eastmoney.com/" target="_blank" rel="noopener noreferrer">东方财富网</a><a class="source-link" href="https://xueqiu.com/" target="_blank" rel="noopener noreferrer">雪球</a><a class="source-link" href="https://www.cninfo.com.cn/" target="_blank" rel="noopener noreferrer">巨潮资讯</a><a class="source-link" href="https://www.cls.cn/" target="_blank" rel="noopener noreferrer">财联社</a></div></div><div class="source-group"><h3>通用AI·业界</h3><div class="source-links"><a class="source-link" href="https://openai.com/news/" target="_blank" rel="noopener noreferrer">OpenAI</a><a class="source-link" href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic</a><a class="source-link" href="https://x.ai/news" target="_blank" rel="noopener noreferrer">xAI / Grok</a><a class="source-link" href="https://qwenlm.github.io/" target="_blank" rel="noopener noreferrer">Qwen</a><a class="source-link" href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek</a><a class="source-link" href="https://www.zhipuai.cn/" target="_blank" rel="noopener noreferrer">智谱 GLM</a><a class="source-link" href="https://deepmind.google/discover/blog/" target="_blank" rel="noopener noreferrer">Google DeepMind</a><a class="source-link" href="https://ai.meta.com/blog/" target="_blank" rel="noopener noreferrer">Meta AI</a><a class="source-link" href="https://mistral.ai/news/" target="_blank" rel="noopener noreferrer">Mistral</a><a class="source-link" href="https://cohere.com/blog" target="_blank" rel="noopener noreferrer">Cohere</a><a class="source-link" href="https://blogs.microsoft.com/ai/" target="_blank" rel="noopener noreferrer">Microsoft AI</a><a class="source-link" href="https://blogs.nvidia.com/" target="_blank" rel="noopener noreferrer">NVIDIA</a><a class="source-link" href="https://www.latent.space/" target="_blank" rel="noopener noreferrer">Latent Space</a><a class="source-link" href="https://github.com/explore" target="_blank" rel="noopener noreferrer">GitHub Releases</a><a class="source-link" href="https://replicate.com/blog" target="_blank" rel="noopener noreferrer">Replicate</a><a class="source-link" href="https://blog.langchain.dev/" target="_blank" rel="noopener noreferrer">LangChain</a><a class="source-link" href="https://www.llamaindex.ai/blog" target="_blank" rel="noopener noreferrer">LlamaIndex</a><a class="source-link" href="https://seed.bytedance.com/" target="_blank" rel="noopener noreferrer">字节 Seed</a><a class="source-link" href="https://hunyuan.tencent.com/" target="_blank" rel="noopener noreferrer">腾讯混元</a><a class="source-link" href="https://aws.amazon.com/blogs/machine-learning/" target="_blank" rel="noopener noreferrer">Amazon AI</a><a class="source-link" href="https://www.amd.com/en/blogs.html" target="_blank" rel="noopener noreferrer">AMD</a></div></div><div class="source-group"><h3>通用AI·科研</h3><div class="source-links"><a class="source-link" href="https://arxiv.org/list/cs.AI/recent" target="_blank" rel="noopener noreferrer">arXiv cs.AI</a><a class="source-link" href="https://arxiv.org/list/cs.CL/recent" target="_blank" rel="noopener noreferrer">arXiv cs.CL</a><a class="source-link" href="https://arxiv.org/list/cs.LG/recent" target="_blank" rel="noopener noreferrer">arXiv cs.LG</a><a class="source-link" href="https://arxiv.org/list/cs.CV/recent" target="_blank" rel="noopener noreferrer">arXiv cs.CV</a><a class="source-link" href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">Hugging Face Papers</a><a class="source-link" href="https://huggingface.co/papers/trending" target="_blank" rel="noopener noreferrer">Hugging Face Trending</a><a class="source-link" href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face Models</a><a class="source-link" href="https://github.com/trending" target="_blank" rel="noopener noreferrer">GitHub Trending</a><a class="source-link" href="https://modelscope.cn/" target="_blank" rel="noopener noreferrer">ModelScope</a></div></div><div class="source-group"><h3>补充交叉验证</h3><div class="source-links"><a class="source-link" href="https://36kr.com/" target="_blank" rel="noopener noreferrer">36氪</a><a class="source-link" href="https://www.jiemian.com/" target="_blank" rel="noopener noreferrer">界面新闻</a><a class="source-link" href="https://www.jiqizhixin.com/" target="_blank" rel="noopener noreferrer">机器之心</a><a class="source-link" href="https://www.qbitai.com/" target="_blank" rel="noopener noreferrer">量子位</a><a class="source-link" href="https://www.aitimes.com.cn/" target="_blank" rel="noopener noreferrer">新智元</a><a class="source-link" href="https://next.ithome.com/" target="_blank" rel="noopener noreferrer">IT之家 Next</a><a class="source-link" href="https://techcrunch.com/" target="_blank" rel="noopener noreferrer">TechCrunch</a><a class="source-link" href="https://www.theverge.com/ai-artificial-intelligence" target="_blank" rel="noopener noreferrer">The Verge</a><a class="source-link" href="https://venturebeat.com/ai/" target="_blank" rel="noopener noreferrer">VentureBeat</a><a class="source-link" href="https://www.prnewswire.com/" target="_blank" rel="noopener noreferrer">PR Newswire</a><a class="source-link" href="https://www.businesswire.com/" target="_blank" rel="noopener noreferrer">Business Wire</a><a class="source-link" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer">SEC EDGAR</a><a class="source-link" href="https://news.google.com/" target="_blank" rel="noopener noreferrer">Google News</a></div></div></section><footer>由 Hermes Agent 自动生成 · 数据来自公开新闻源</footer>
+</div>
+</body>
+</html>
